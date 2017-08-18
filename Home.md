@@ -13,7 +13,7 @@ Obviously a bit to good for the bloke who crafted the following. Oh yeah, come t
 
 ![Exciiiiiiiting](https://user-images.githubusercontent.com/30621049/29465573-19d24192-847d-11e7-87e9-5754e7c19918.png)
 
-### Other libraries you might want to check out.
+### Other libraries and resource you might want to check out
 These all look pretty good and are more complete libraries, each having a somewhat different approach to things. Note that MC-Con works on the windows Powershell (but not command line! - some of the modules below work even in good old CMD) and should work fine on *nix - let me know if it doesn't! Feel free to check out:
 * [Termcolor](https://pypi.python.org/pypi/termcolor)
 * [Colorama](https://pypi.python.org/pypi/colorama)
