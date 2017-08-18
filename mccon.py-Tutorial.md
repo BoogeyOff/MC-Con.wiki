@@ -14,5 +14,7 @@ So that's how this got started and in the end evolved into something a bit more 
 
 ### 1. Import and Initialise the Module
 I tend to do the 'double' import like this for flexibility
-`from mccon import *`
-`import mccon`
+<pre>
+from mccon import *
+import mccon
+</pre>
