@@ -12,5 +12,7 @@ So that's how this got started and in the end evolved into something a bit more 
 
 ## So let's Learn how to use mccon.py
 
-### 1. First, Initialise the Module
-
+### 1. Import and Initialise the Module
+I tend to do the 'double' import like this for flexibility
+`from mccon import *`
+`import mccon`
