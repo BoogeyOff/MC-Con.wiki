@@ -26,9 +26,9 @@ from sys import argv # to automatically name the log file
 init(
     colour              = True,
     log                 = argv[0].replace('.py','-log') + '.txt', \
-    default_prefix      = argv[0].replace('.py',''),\
-    log_stderr          = True,\
-    print_stderr_header = True\
+    default_prefix      = argv[0].replace('.py',''), \
+    log_stderr          = True, \
+    print_stderr_header = True \
 )
 </pre></code>
 
@@ -36,7 +36,7 @@ The above code sets us up with a colour output capabilities and starts logging a
 
 A few accompanying remarks: 
 * setting `log` to `None` will result in no logging
-* Logging <u>appends</u> to the file's contents. Previous logs remain in the same file
-* Setting `log_stderr` to False will not log std_err output to file
-* print_std_err_header is for printing a block intro line above an std_err console output block
+* Logging <u>appends</u> to the file's contents. Previous logging to the same file remains intact
+* Setting `log_stderr` to `False` will not log std_err output to file
+* `print_std_err_header` is for printing a block intro line above an std_err console output block
 
