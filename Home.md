@@ -1,9 +1,9 @@
 # MC-Con: the multi-colour console module for Python
 
-### Check out the [Tutorial](https://github.com/BoogeyOff/MC-Con/wiki/mccon.py-Tutorial)
+### Check out the [Tutorial](https://github.com/BoogeyOff/MC-Con/wiki/mccon.py-Tutorial) (still a work in progress)
 
 ### Life Before MC-Con was highly monochromatic.
-I think we all know that all overpowering monochromatism and how it sucks all life out of you.
+I think we all know that all overpowering monochromatism and how it sucks all life out of you
 
 ![Booooooring!](https://user-images.githubusercontent.com/30621049/29465565-154922e4-847d-11e7-8b93-24a018fce758.png)
 
