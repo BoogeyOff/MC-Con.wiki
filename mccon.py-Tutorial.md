@@ -10,11 +10,7 @@ So that's how this got started and in the end evolved into something a bit more 
 * Ability to switch into _user_ mode, which skips the printing of background events to the console
 * A couple of convenience functions grouped into the same module, such as `user_input()`, which combines `raw_input()` and `getpass()` into one; and `print_exception()` which hooks into traceback. Just one import for your application code, instead of three, I guess... works for me!
 
-So, with **NO COLOUR** the console is a rather boring (almost sane) place that looks like this:
-...
-With MCCON, we can make things a little bit more interesting, if not crazy:
-...
-
 ## So let's Learn how to use mccon.py
 
 ### 1. First, Initialise the Module
+
