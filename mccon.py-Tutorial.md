@@ -44,12 +44,22 @@ A few accompanying remarks:
 The text formatting functions of this module are mostly implemented through context managers. So it the following example:
 
 <pre><code>
-# print in a "dull colour", which doesn't require the user's attention
-print 'Message 1'
+print 'Boring message - nothing to see here'
 
-# compared to user(), which will print in a bright green
 with user():
-    print 'Message 2'
+    print "This message is intended to get the user's attention"
+
+with warn():
+    print 'User warn() for warning messages!'
+
+with error():
+    print 'And when things get really bad, use error()'
 
 </code></pre>
-The result is as follows: ![](https://user-images.githubusercontent.com/30621049/29484625-eec1abd0-8505-11e7-893a-22739500530e.png)
+The result is as follows:
+
+![](https://user-images.githubusercontent.com/30621049/29484712-c0dd72f6-8507-11e7-8845-0f171397b5e4.png)
+
+### 3. 
+
+
