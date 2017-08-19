@@ -187,6 +187,14 @@ mccon.prefix = 'myprefix'
 # add an extra status field
 mccon.stat_highlight['STAT'] = get_colour(32,True)
 
-#change the prompt colour to bright blue
+# change the prompt colour to bright blue
 mccon.PROMPT_COLOUR = gen_colour(34,1)
+
+# change the stderr "batching" delay timer:
+mccon.timeout = 0.05   # default 0.02
+
+# change the datetime format to 4 digit year and only second-accuracy
+mccon.datetime_format = ("%Y-%m-%d %H:%M:%S.%f",-7)
+
+# default is ("%y-%m-%d %H:%M:%S.%f",-3)
 </code></pre>
