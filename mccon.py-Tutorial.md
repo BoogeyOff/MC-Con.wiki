@@ -94,7 +94,7 @@ with logstat(ERRO):
 
 Oh wait, maybe we should have used `user()` in conjunction with the `WARN` and `ERRO` statuses (why not ERROR? - just wanted to make it fit into 4 characters).
 
-### 4. Let's Now get fully into it with some more Advanced Features
+### 4. Let's now get fully into it with some more Advanced Printing
 I'll throw this code at you and we will dissect the results in a minute:
 <pre><code>
 mccon.highlights['Error'] = mccon.gen_color(33,True)        # colour code 33, bright. Yellow
@@ -112,9 +112,20 @@ Yep, it's a bit of a handful:
 ![](https://user-images.githubusercontent.com/30621049/29486563-71d8affc-852c-11e7-83e4-1ca0789c9187.png)
 
 A whole bunch of stuff happening here:
-* Firstly, we've permanently assigned highlighting for the words 'Error' and '.\mc-contest', using the `gen_color` function. This highlighting applies to ALL print statements from now on - wherever the specified words are seen. For a complete description of colour codes, check out <https://en.wikipedia.org/wiki/ANSI_escape_code#Colors>. Note that a (rather obvious) limitation is that it won't highlight words across multiple print statements
+* Firstly, we've permanently assigned highlighting for the words 'Error' and '.\mc-contest' via `mccon.highlights`, using the `gen_color` function. This highlighting applies to ALL print statements from now on - wherever the specified words are seen. For a complete description of colour codes, check out <https://en.wikipedia.org/wiki/ANSI_escape_code#Colors>. Note that a (rather obvious) limitation is that it won't highlight words across multiple print statements
 * Then we've also applied some temporary word highlighting with the `highlight` and `highmap` contexts. The former applies default highlight and 'low-lighting' to the words supplied. The latter applies the specific colour to each word.
 * Finally, notice that `logstat()` is applied twice separately. If we didn't do that, then the timestamp wouldn't be part of the second printed message. This is a limitation of the `log()` and `logstat()` context managers. Just apply them separately to each print statement and you'll be fine
 
+### 5. User Mode
+So you know how we've been using the `user()` context quite extensively. The other way this comes in handy is when select User Mode. User mode ensures that only print statements surrounded by the `user()` and `user_err()` (for stderr output) contexts get printed.  This is particularly handy if you have a background server thread running that's constantly printing events (or worse - exceptions), but when the user interacts via the command prompt, you really don't want those background events to be printed at all!
+This is achieved by selecting user mode:
+<pre><code>
+mccon.user_mode=True
+</code></pre>
+
+### 6. Standard Error Stream Output
+
+
+### 7. Other Useful Functions
 
 
