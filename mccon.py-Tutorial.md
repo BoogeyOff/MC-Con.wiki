@@ -155,3 +155,21 @@ value = user_input()
 Which givesus this:
 
 ![](https://user-images.githubusercontent.com/30621049/29486760-24c8f0aa-8531-11e7-91a2-1be380ed6e59.png)
+
+### 8. Thread-safe printing
+
+The mccon code tries to keep different prints from different threads separate and not garble messages, with a focus between stderr and stdout not overlapping. But if you find you're STILL experiencing overlap between print messages from different threads (which is an issue even without mccon) - then mccon comes to the rescue with explicitly thread-safe printing. For this, use the `lock` variable:
+<pre><code>
+#one thread:
+with mccon.lock, user():
+    print "Phew, I'm","glad","this","won't","get","broken","apart"
+
+#other thread:
+with mccon.lock, pre(threading.current_thread().name+'-'+str(z)):
+                print_exception("There's an issue in the err thread")
+
+</code></pre>
+
+And generating this at a rather high rate we get:
+
+![](https://user-images.githubusercontent.com/30621049/29486830-907022a0-8532-11e7-9b9e-b98b29e13e61.png)
