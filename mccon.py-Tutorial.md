@@ -109,7 +109,7 @@ with user(), highlight(['1'],['message']), \                # default highlighti
 </code></pre>
 Yep, it's a bit of a handful:
 
-https://user-images.githubusercontent.com/30621049/29486563-71d8affc-852c-11e7-83e4-1ca0789c9187.png
+![](https://user-images.githubusercontent.com/30621049/29486563-71d8affc-852c-11e7-83e4-1ca0789c9187.png)
 
 A whole bunch of stuff happening here:
 * Firstly, we've permanently assigned highlighting for the words 'Error' and '.\mc-contest', using the `gen_color` function. This highlighting applies to ALL print statements from now on - wherever the specified words are seen. For a complete description of colour codes, check out <https://en.wikipedia.org/wiki/ANSI_escape_code#Colors>. Note that a (rather obvious) limitation is that it won't highlight words across multiple print statements
