@@ -60,6 +60,44 @@ The result is as follows:
 
 ![](https://user-images.githubusercontent.com/30621049/29484712-c0dd72f6-8507-11e7-8845-0f171397b5e4.png)
 
-### 3. 
+### 3. Let's add some logging into the mix
+Sometimes you want your console output to be time-stamped. This is easily achieved. See if you can figure out if there's going to be any difference in the resulting formatting in the examples below
+<pre><code>
+
+# use the log() context manager for time-stamped messages
+
+with log(), user():
+    print "This message is time-stamped by using log()" 
+
+with user(), log():
+    print "This is also time-stamped", "can you see the slight difference?"
+
+</code></pre>
+
+This will print out:
+
+![]( https://user-images.githubusercontent.com/30621049/29484799-fffe4b52-8509-11e7-8e3b-537e47ffc8ac.png)
+
+Simply, in one case, the `user()` highlighting starts before the log message is printed. Also, notice that our friend the  `SEPARATOR` has made an appearance. He will always be printed in a dull grey colour to not steal the show. His job is to make the importing of the resulting file log easier into a spreadsheet by using him as a delineator.
+
+Ok, so let's also do some logging with a status field, using `logstat`. There's INFO, WARN and ERRO available for that:
+<pre><code>
+
+# no argument defaults to INFO
+with logstat():
+    print 'Time-stamped information message'
+
+with logstat(WARN):
+    print 'Time-stamped warning message'
+
+with logstat(ERRO):
+    print 'Time-stamped error message'
+
+</code></pre>
+
+![](https://user-images.githubusercontent.com/30621049/29484894-dff32c40-850b-11e7-92cb-7bee49da636f.png)
+
+Oh wait, maybe we should have used `user()` in conjunction with the `WARN` and `ERRO` statuses (why not ERROR? - just wanted to make it fit into 4 characters).
+
 
 
