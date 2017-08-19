@@ -127,10 +127,10 @@ mccon.user_mode=True  #False by default.
 
 ### 6. Standard Error Stream Output
 By default, all stderr output will be printed in red, prepended with + on a dark-red background, like this:
+
 ![](https://user-images.githubusercontent.com/30621049/29486663-e3938a8e-852e-11e7-88e7-cc168290f1db.png)
 
 But you can also customise the header block at the top (or not have it at all - see `init()`), like it's been done above, as follows:
-
 <pre><code>
         try:
             x = z/0
@@ -152,5 +152,6 @@ passw = user_input(msg='Password> ',visible=False)
 mccon.user_mode=False
 value = user_input()
 </code></pre>
+Which givesus this:
 
 ![](https://user-images.githubusercontent.com/30621049/29486760-24c8f0aa-8531-11e7-91a2-1be380ed6e59.png)
