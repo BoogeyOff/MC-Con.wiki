@@ -179,7 +179,7 @@ And generating this at a rather high rate we get:
 Just in case you wanna customise things a bit further, you can! Here's a random selection on different stuff to modify:
 <pre><code>
 # change the field separator
-mccon.SEPARATOR = ','
+mccon.SEPARATOR = ' '
 
 #change the timestamped message prefix
 mccon.prefix = 'myprefix'
