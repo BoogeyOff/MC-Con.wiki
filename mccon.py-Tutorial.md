@@ -120,12 +120,37 @@ A whole bunch of stuff happening here:
 So you know how we've been using the `user()` context quite extensively. The other way this comes in handy is when select User Mode. User mode ensures that only print statements surrounded by the `user()` and `user_err()` (for stderr output) contexts get printed.  This is particularly handy if you have a background server thread running that's constantly printing events (or worse - exceptions), but when the user interacts via the command prompt, you really don't want those background events to be printed at all!
 This is achieved by selecting user mode:
 <pre><code>
-mccon.user_mode=True
+mccon.user_mode=True  #False by default. 
+
+#then reset later when no longer required
 </code></pre>
 
 ### 6. Standard Error Stream Output
+By default, all stderr output will be printed in red, prepended with + on a dark-red background, like this:
+![](https://user-images.githubusercontent.com/30621049/29486663-e3938a8e-852e-11e7-88e7-cc168290f1db.png)
 
+But you can also customise the header block at the top (or not have it at all - see `init()`), like it's been done above, as follows:
 
-### 7. Other Useful Functions
+<pre><code>
+        try:
+            x = z/0
+        except:
+            with pre(threading.current_thread().name+'-'+str(z)):
+                print_exception("There's an issue in the err thread")
+</code></pre>
 
+* We've used the `pre()` context to tell us which tread is actually producing the error. This works with standard print statements too. 
+* The `print_exception()` function is provided in mccon for convenience only - it's just a call to traceback
 
+### 7. Capturing User Input - One Function to Rule them all
+As a bit of a convenience I've combined `raw_input()` and `pass.getpass()` into one combined colourful prompt function. When in user mode, it gives you nice colourful command input. When not in user mode, any input text appears in dark grey.
+If you select `visible=False`, the input isn't echoed, and only ******** is echoed to file. In the example below: we capture user mode input, invisible user mode input and non-user mode input
+<pre><code>
+mccon.user_mode=True
+passw = user_input(msg='User> ')
+passw = user_input(msg='Password> ',visible=False)
+mccon.user_mode=False
+value = user_input()
+</code></pre>
+
+![](https://user-images.githubusercontent.com/30621049/29486760-24c8f0aa-8531-11e7-91a2-1be380ed6e59.png)
