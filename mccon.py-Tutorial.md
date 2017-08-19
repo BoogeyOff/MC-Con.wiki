@@ -35,8 +35,21 @@ init(
 The above code sets us up with a colour output capabilities and starts logging all console output to a file called mccon-log.txt. 
 
 A few accompanying remarks: 
-* setting `log` to `None` will result in no logging
+* By default `log` is `None`, which results in no logging
 * Logging <u>appends</u> to the file's contents. Previous logging to the same file remains intact
 * Setting `log_stderr` to `False` will not log std_err output to file
 * `print_std_err_header` is for printing a block intro line above an std_err console output block
 
+### 2. Basic Usage
+The text formatting functions of this module are mostly implemented through context managers. So it the following example:
+
+<pre><code>
+# print in a "dull colour", which doesn't require the user's attention
+print 'Message 1'
+
+# compared to user(), which will print in a bright green
+with user():
+    print 'Message 2'
+
+</code></pre>
+The result is as follows: ![](https://user-images.githubusercontent.com/30621049/29484625-eec1abd0-8505-11e7-893a-22739500530e.png)
