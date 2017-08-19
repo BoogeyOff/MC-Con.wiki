@@ -99,5 +99,20 @@ with logstat(ERRO):
 
 Oh wait, maybe we should have used `user()` in conjunction with the `WARN` and `ERRO` statuses (why not ERROR? - just wanted to make it fit into 4 characters).
 
+### 4. Let's Now get fully into it with some more Advanced Features
+I'll throw this code at you and we will dissect the results in a minute:
+<pre><code>
 
+highlights['Error'] = mccon.gen_color(35,True)
+highlights[mccon.prefix] = mccon.gen_color(39,True)
 
+with user(), highlight(['1','2'],['message']):
+    with logstat():
+        print "Error message 1"
+    with logstat():
+        print "Error message 2"
+
+</code></pre>
+Yep, it's a bit of a handful:
+
+![](https://user-images.githubusercontent.com/30621049/29485051-a2c54224-850e-11e7-86df-60badd81f6fc.png)
