@@ -173,3 +173,20 @@ with mccon.lock, pre(threading.current_thread().name+'-'+str(z)):
 And generating this at a rather high rate we get:
 
 ![](https://user-images.githubusercontent.com/30621049/29486830-907022a0-8532-11e7-9b9e-b98b29e13e61.png)
+
+
+### 9. Customising
+Just in case you wanna customise things a bit further, you can! Here's a random selection on different stuff to modify:
+<pre><code>
+# change the field separator
+mccon.SEPARATOR = ','
+
+#change the timestamped message prefix
+mccon.prefix = 'myprefix'
+
+# add an extra status field
+mccon.stat_highlight['STAT'] = get_colour(32,True)
+
+#change the prompt colour to bright blue
+mccon.PROMPT_COLOUR = gen_colour(34,1)
+</code></pre>
