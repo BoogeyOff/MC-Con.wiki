@@ -175,7 +175,7 @@ And generating this at a rather high rate we get:
 ![](https://user-images.githubusercontent.com/30621049/29486830-907022a0-8532-11e7-9b9e-b98b29e13e61.png)
 
 
-### 9. Customising
+### 9. Customising Further
 Just in case you wanna customise things a bit further, you can! Here's a random selection on different stuff to modify:
 <pre><code>
 # change the field separator
