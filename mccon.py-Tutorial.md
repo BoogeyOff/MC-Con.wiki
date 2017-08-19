@@ -198,3 +198,5 @@ mccon.datetime_format = ("%Y-%m-%d %H:%M:%S.%f",-7)
 
 # default is ("%y-%m-%d %H:%M:%S.%f",-3)
 </code></pre>
+
+And one final hint - if you want to gt really fancy, I'm pretty sure the syntax highlighting will also work with regular expressions. Can anyone come up with a syntax highlight scheme for python source?
