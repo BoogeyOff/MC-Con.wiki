@@ -54,7 +54,6 @@ with warn():
 
 with error():
     print 'And when things get really bad, use error()'
-
 </code></pre>
 The result is as follows:
 
@@ -63,7 +62,6 @@ The result is as follows:
 ### 3. Let's add some logging into the mix
 Sometimes you want your console output to be time-stamped. This is easily achieved. See if you can figure out if there's going to be any difference in the resulting formatting in the examples below
 <pre><code>
-
 # use the log() context manager for time-stamped messages
 
 with log(), user():
@@ -71,7 +69,6 @@ with log(), user():
 
 with user(), log():
     print "This is also time-stamped", "can you see the slight difference?"
-
 </code></pre>
 
 This will print out:
@@ -82,7 +79,6 @@ Simply, in one case, the `user()` highlighting starts before the log message is 
 
 Ok, so let's also do some logging with a status field, using `logstat`. There's INFO, WARN and ERRO available for that:
 <pre><code>
-
 # no argument defaults to INFO
 with logstat():
     print 'Time-stamped information message'
@@ -92,7 +88,6 @@ with logstat(WARN):
 
 with logstat(ERRO):
     print 'Time-stamped error message'
-
 </code></pre>
 
 ![](https://user-images.githubusercontent.com/30621049/29484894-dff32c40-850b-11e7-92cb-7bee49da636f.png)
@@ -102,17 +97,30 @@ Oh wait, maybe we should have used `user()` in conjunction with the `WARN` and `
 ### 4. Let's Now get fully into it with some more Advanced Features
 I'll throw this code at you and we will dissect the results in a minute:
 <pre><code>
+mccon.highlights['Error'] = mccon.gen_color(33,True)        # colour code 33, bright. Yellow
+mccon.highlights[mccon.prefix] = mccon.gen_color(39,True)   # colour code 39, bright. White
 
-highlights['Error'] = mccon.gen_color(35,True)
-highlights[mccon.prefix] = mccon.gen_color(39,True)
-
-with user(), highlight(['1','2'],['message']):
+with user(), highlight(['1'],['message']), \                # default highlighting, and 'low-lighting'
+    highmap({'2' : mccon.gen_color(36,True)}):              # highlight with a specific colour (cyan)
     with logstat():
         print "Error message 1"
     with logstat():
         print "Error message 2"
-
 </code></pre>
 Yep, it's a bit of a handful:
 
 ![](https://user-images.githubusercontent.com/30621049/29485051-a2c54224-850e-11e7-86df-60badd81f6fc.png)
+
+A whole bunch of stuff happening here:
+* Firstly, we've permanently assigned highlighting for the words 'Error' and '.\mc-contest', using the `gen_color` function. This highlighting applies to ALL print statements from now on - wherever the specified words are seen. For a complete description of colour codes, check out <https://en.wikipedia.org/wiki/ANSI_escape_code#Colors>. Note that a (rather obvious) limitation is that it won't highlight words across multiple print statements
+* Then we've also applied some temporary word highlighting with the `highlight` and `highmap` contexts. The former applies default highlight and 'low-lighting' to the words supplied. The latter applies the specific colour to each word.
+* Finally, logstat() is applied twice separately. If we didn't do that, then the timestamp wouldn't be part of the second printed message. This is a limitation of the `log()` and `logstat()` context managers. Just apply them separately to each print statement and you'll be fine
+
+
+
+
+
+
+
+
+
