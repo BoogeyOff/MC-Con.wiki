@@ -193,8 +193,8 @@ mccon.PROMPT_COLOUR = gen_colour(34,1)
 # change the stderr "batching" delay timer:
 mccon.timeout = 0.05   # default 0.02
 
-# change the datetime format to 4 digit year and only second-accuracy
-mccon.datetime_format = ("%Y-%m-%d %H:%M:%S.%f",-7)
+# change the datetime format to 4 digit year and only 0.1 second-accuracy
+mccon.datetime_format = ("%Y-%m-%d %H:%M:%S.%f",-5)
 
 # default is ("%y-%m-%d %H:%M:%S.%f",-3)
 </code></pre>
